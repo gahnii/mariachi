@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>for maria 🌻</title>
+<style>
+  :root{
+    --bg1:#0b0b12;
+    --bg2:#140b14;
+    --card: rgba(255,255,255,.08);
+    --card2: rgba(255,255,255,.05);
+    --ink:#fff;
+    --muted: rgba(255,255,255,.75);
+    --accent:#ff4d7d;
+    --accent2:#ffb3c7;
+    --shadow: 0 22px 70px rgba(0,0,0,.55);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    overflow:hidden;
+    background:
+      radial-gradient(1100px 700px at 18% 10%, rgba(255,77,125,.23), transparent 60%),
+      radial-gradient(900px 650px at 86% 20%, rgba(255,179,199,.14), transparent 60%),
+      radial-gradient(950px 720px at 50% 92%, rgba(255,220,130,.10), transparent 62%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+  }
+
+  /* shared */
+  .screen{
+    position:fixed; inset:0;
+    display:grid;
+    place-items:center;
+    padding:26px 16px;
+    transition: opacity .25s ease, transform .25s ease;
+
+    /* ✅ mobile-friendly: allow scroll if content is taller than the phone */
+    overflow-y:auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hidden{
+    opacity:0;
+    transform: translateY(10px);
+    pointer-events:none;
+  }
+  .card{
+    width:min(940px, 100%);
+    border-radius:var(--radius);
+    background: linear-gradient(180deg, var(--card), var(--card2));
+    border:1px solid rgba(255,255,255,.11);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .pad{ padding:22px; }
+
+  /* cover */
+  .coverGrid{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:14px;
+    align-items:center;
+  }
+  @media (max-width: 860px){ .coverGrid{grid-template-columns:1fr} }
+  .title{
+    margin:0 0 10px;
+    font-size: clamp(26px, 4vw, 44px);
+    line-height:1.05;
+  }
+  .sub{
+    margin:0 0 14px;
+    color:var(--muted);
+    max-width: 60ch;
+    line-height:1.45;
+    font-size:15px;
+  }
+  .hint{
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    padding:10px 12px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);
+    color:rgba(255,255,255,.78);
+    font-size:13px;
+    user-select:none;
+  }
+  .bouquetWrap{
+    display:grid;
+    place-items:center;
+    padding:18px;
+  }
+  .bouquetBtn{
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    border-radius: 20px;
+    outline:none;
+    position:relative;
+    transform: translateZ(0);
+  }
+  .bouquetBtn:focus-visible{
+    box-shadow: 0 0 0 3px rgba(255,77,125,.35);
+  }
+  .bouquet{
+    width:min(360px, 78vw);
+    height:auto;
+    display:block;
+    filter: drop-shadow(0 18px 40px rgba(0,0,0,.55));
+    transition: transform .14s ease, filter .14s ease;
+  }
+  .bouquetBtn:hover .bouquet{ transform: scale(1.02) rotate(-0.4deg); }
+  .tapTag{
+    position:absolute;
+    left:50%; bottom:-10px;
+    transform:translateX(-50%);
+    padding:8px 10px;
+    border-radius:999px;
+    background:rgba(10,10,16,.72);
+    border:1px solid rgba(255,255,255,.14);
+    color:rgba(255,255,255,.82);
+    font-size:12px;
+    backdrop-filter: blur(10px);
+  }
+
+  /* letter page */
+  .topRow{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    padding:16px 18px;
+    border-bottom:1px solid rgba(255,255,255,.10);
+    background:rgba(255,255,255,.04);
+  }
+  .badge{
+    display:inline-flex; gap:8px; align-items:center;
+    padding:9px 11px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.13);
+    background:rgba(255,255,255,.06);
+    color:rgba(255,255,255,.80);
+    font-size:12.5px;
+  }
+  .letterTitle{
+    margin:0;
+    font-size: 18px;
+    color:rgba(255,255,255,.92);
+  }
+  .contentGrid{
+    display:grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap:14px;
+  }
+  @media (max-width: 860px){ .contentGrid{grid-template-columns:1fr} }
+  .panel{
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.05);
+    border-radius:18px;
+    padding:16px;
+  }
+  .panel h3{
+    margin:0 0 10px;
+    font-size:14px;
+    color:rgba(255,255,255,.90);
+    letter-spacing:.2px;
+  }
+
+  /* typewriter */
+  .typeBox{
+    min-height: 210px;
+    line-height:1.55;
+    color: rgba(255,255,255,.86);
+    font-size: 15px;
+    white-space: pre-wrap;
+  }
+
+  .btnRow{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-top:12px;
+  }
+  button.ui{
+    border:none;
+    border-radius:14px;
+    padding:11px 13px;
+    cursor:pointer;
+    font-weight:800;
+    transition: transform .12s ease, filter .12s ease;
+    user-select:none;
+  }
+  button.ui:active{ transform: translateY(1px) scale(.99); }
+  .pink{ background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#1a0b12; }
+  .ghost{
+    background: rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.16);
+    color: rgba(255,255,255,.90);
+  }
+
+  .list{
+    margin:0;
+    padding:0 0 0 18px;
+    color:rgba(255,255,255,.75);
+    line-height:1.55;
+    font-size:14px;
+  }
+
+  /* tiny floating hearts */
+  .floaters{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+  .heart{
+    position:absolute;
+    font-size:18px;
+    opacity:.16;
+    animation: rise linear forwards;
+  }
+  @keyframes rise{
+    from{ transform: translateY(18vh) translateX(0) scale(.95) rotate(0deg); opacity:0}
+    12%{opacity:.20}
+    to{ transform: translateY(-110vh) translateX(var(--drift)) scale(1.25) rotate(12deg); opacity:0}
+  }
+</style>
+</head>
+<body>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <!-- ✅ music (put side.mp3 in same folder as the html) -->
+  <audio id="bgm" src="side.mp3" preload="auto"></audio>
+
+  <!-- COVER -->
+  <section class="screen" id="cover">
+    <div class="card">
+      <div class="pad">
+        <div class="coverGrid">
+          <div>
+            <h1 class="title">mari 🌻</h1>
+            <p class="sub">
+              i made you a tiny “valentine’s day” page, but like… <strong>little sister edition :D</strong>.
+              we’ve only known each other for i dunno, maybe 1.5 months ? and you already feel like family so here's a lil something i wrote that i hope makes you smile.
+            </p>
+            <div class="hint">♡ click the bouquet to open your message</div>
+          </div>
+
+          <div class="bouquetWrap">
+            <button class="bouquetBtn" id="openBtn" aria-label="Open bouquet">
+              <img class="bouquet" src="bouquet.png" alt="Bouquet" />
+              <div class="tapTag">tap / click 🌸</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="screen hidden" id="letter">
+    <div class="card">
+      <div class="topRow">
+        <div>
+          <div class="badge">🧾 my message</div>
+          <p class="letterTitle">to; mari • from; dani</p>
+        </div>
+        <div class="badge" id="dateBadge"></div>
+      </div>
+
+      <div class="pad">
+        <div class="contentGrid">
+          <div class="panel">
+            <h3>💌 da message</h3>
+            <div class="typeBox" id="typeBox"></div>
+            <div class="btnRow">
+              <button class="ui pink" id="replayBtn">replay typing</button>
+              <button class="ui ghost" id="copyBtn">copy message</button>
+              <button class="ui ghost" id="backBtn">back 2 bouquet</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>🌟  reasons why youre cool 😾</h3>
+            <ul class="list">
+              <li>you give good show recommendations, i've been putting alot of time on atla</li>
+              <li>you're like a mini me</li>
+              <li>you're easy to talk to I'm usually rlly dry with others</li>
+              <li>you're my little sister now, no refunds.</li>
+            </ul>
+
+            <h3 style="margin-top:14px;">🧩</h3>
+            <ul class="list">
+              <li>“remember when we first talked in loud emp”</li>
+              <li>“da loud empire incident”</li>
+              <li>“your #1 catchphrase; kill Me ”</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // date badge
+  const d = new Date();
+  document.getElementById("dateBadge").textContent =
+    "📅 " + d.toLocaleDateString(undefined, { year:"numeric", month:"long", day:"numeric" });
+
+  // floating hearts
+  const floaters = document.getElementById("floaters");
+  const hearts = ["💗","💖","💞","💕","🌸","🍓","✨"];
+  function spawnHeart(){
+    const el = document.createElement("div");
+    el.className = "heart";
+    el.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    el.style.left = (Math.random()*100) + "vw";
+    el.style.bottom = (-10 - Math.random()*20) + "vh";
+    el.style.fontSize = (14 + Math.random()*18) + "px";
+    el.style.setProperty("--drift", (Math.random()*140 - 70).toFixed(0) + "px");
+    const dur = 8 + Math.random()*8;
+    el.style.animationDuration = dur + "s";
+    floaters.appendChild(el);
+    setTimeout(()=> el.remove(), dur*1000 + 200);
+  }
+  for(let i=0;i<14;i++) setTimeout(spawnHeart, i*240);
+  setInterval(spawnHeart, 820);
+
+  // ✅ music fade-in on bouquet click
+  const bgm = document.getElementById("bgm");
+  bgm.loop = false;         // play once
+  bgm.volume = 0;           // start silent
+
+  function fadeInAudio(targetVol = 0.22, ms = 1400){
+    // stop any old fade
+    if (window._fadeTimer) cancelAnimationFrame(window._fadeTimer);
+
+    const start = performance.now();
+    bgm.volume = 0;
+
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / ms);
+      // smooth-ish curve
+      const eased = 1 - Math.pow(1 - t, 3);
+      bgm.volume = Math.min(targetVol, eased * targetVol);
+      if (t < 1) window._fadeTimer = requestAnimationFrame(step);
+    };
+    window._fadeTimer = requestAnimationFrame(step);
+  }
+
+  function startSong(){
+    try{
+      bgm.pause();
+      bgm.currentTime = 0;
+      // must be triggered by user gesture — your bouquet click counts
+      const p = bgm.play();
+      if (p && typeof p.catch === "function") p.catch(()=>{});
+      fadeInAudio(0.22, 1400); // not loud
+    }catch(e){}
+  }
+
+  // screens
+  const cover = document.getElementById("cover");
+  const letter = document.getElementById("letter");
+  const openBtn = document.getElementById("openBtn");
+  const backBtn = document.getElementById("backBtn");
+
+  function showLetter(){
+    cover.classList.add("hidden");
+    letter.classList.remove("hidden");
+    startSong();     // ✅ start + fade in
+    startTyping();
+  }
+  function showCover(){
+    letter.classList.add("hidden");
+    cover.classList.remove("hidden");
+    // optional: stop music when going back
+    // bgm.pause(); bgm.currentTime = 0; bgm.volume = 0;
+  }
+
+  openBtn.addEventListener("click", showLetter);
+  backBtn.addEventListener("click", showCover);
+
+  // typewriter message (edit this!)
+  const messageLines = [
+    "mari, hai\n",
+    "\n",
+    "this is your official valentine’s day message, but like erm,... sibling edition.\n",
+    "\n",
+    "we’ve only known each other for about 1.5 months, which is honestly kind of wild,\n",
+    "because it already feels like you’ve been around way longer\n",
+    "\n",
+    "you’re funny, you’re real, and you’ve got dat vibe where even a normal chat\n",
+    "turns into something i actually look forward to everyday.\n",
+    "\n",
+    "so yuh; i lobe u maria <3\n",
+    "\n",
+    "ps; If you’re ever having a rough day, you don’t have to carry it alone.\n",
+    "i’ll always b here, okay?"
+  ];
+
+  const typeBox = document.getElementById("typeBox");
+  let typing = false;
+  let i = 0;
+
+  function clearTypeBox(){
+    typeBox.textContent = "";
+  }
+
+  function startTyping(){
+    typing = true;
+    clearTypeBox();
+    i = 0;
+    tick();
+  }
+
+  function tick(){
+    const full = messageLines.join("");
+    if(!typing) return;
+
+    if(i >= full.length){
+      typing = false;
+      return;
+    }
+
+    typeBox.textContent += full[i++];
+
+    // ✅ slower + easier to read
+    const ch = full[i-1];
+    let delay = 34 + Math.random()*26;     // was ~18–40
+    if(ch === "\n") delay = 320;
+    if(ch === "," ) delay = 220;
+    if(ch === "." || ch === "!" || ch === "?") delay = 420;
+
+    setTimeout(tick, delay);
+  }
+
+  document.getElementById("replayBtn").addEventListener("click", ()=>{
+    typing = false;
+    clearTypeBox();
+    startTyping();
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", async ()=>{
+    const full = messageLines.join("");
+    try{
+      await navigator.clipboard.writeText(full);
+      alert("Copied ✅");
+    }catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = full;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      alert("Copied ✅");
+    }
+  });
+</script>
+</body>
+</html>
